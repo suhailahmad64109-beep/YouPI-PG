@@ -75,9 +75,8 @@ RUN addgroup -S -g 1001 youpi && \
 # Copy built application and workspace modules
 COPY --from=builder --chown=youpi:youpi /app ./
 
-# Setup data persistence directory for native SQLite
+# Setup data directory for native SQLite (persist via a Railway Volume mounted at /app/data)
 RUN mkdir -p /app/data && chown -R youpi:youpi /app/data
-VOLUME ["/app/data"]
 
 # Expose all 7 services
 EXPOSE 5000 6001 6002 6003 6100 7000 8090
